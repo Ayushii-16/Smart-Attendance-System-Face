@@ -20,7 +20,8 @@
             <ul>
                 <li class="active"><i class="fas fa-house"></i> Dashboard</li>
                 <li onclick="location.href='mark-attendance.html'"><i class="fas fa-camera"></i> Mark Attendance</li>
-                <li onclick="location.href='history.html'"><i class="fas fa-clock-rotate-left"></i> Attendance History </li>
+                <li onclick="location.href='history.html'"><i class="fas fa-clock-rotate-left"></i> Attendance History
+                </li>
                 <li onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</li>
             </ul>
         </aside>
@@ -30,8 +31,10 @@
             <div class="top-header">
                 <h1>Dashboard</h1>
                 <div class="user-info-wrapper" style="display: flex; align-items: center; gap: 20px;">
-                    <button id="themeToggle" class="theme-toggle" style="background: #e2e8f0; border: none; border-radius: 30px; width: 50px; height: 26px; cursor: pointer; display: flex; align-items: center; padding: 4px;">
-                        <div class="toggle-circle" style="background: white; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s;">
+                    <button id="themeToggle" class="theme-toggle"
+                        style="background: #e2e8f0; border: none; border-radius: 30px; width: 50px; height: 26px; cursor: pointer; display: flex; align-items: center; padding: 4px;">
+                        <div class="toggle-circle"
+                            style="background: white; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s;">
                             <i class="fas fa-moon" style="font-size: 0.7rem; color: #f59e0b;"></i>
                         </div>
                     </button>
@@ -49,22 +52,32 @@
                     <span id="Subject">BTech Computer Science</span>
                 </div>
             </section>
-            <section id="guidanceCard" class="welcome-banner" style="display:none; border-left: 10px solid #6C63FF; background: #ffffff; padding: 20px;">
+            <section id="guidanceCard" class="welcome-banner"
+                style="display:none; border-left: 10px solid #6C63FF; background: #ffffff; padding: 20px;">
                 <div style="display: flex; align-items: center; gap: 20px;">
-                    <div id="guidanceIcon" style="font-size: 40px; background: #f3f4f6; padding: 15px; border-radius: 12px;">
+                    <div id="guidanceIcon"
+                        style="font-size: 40px; background: #f3f4f6; padding: 15px; border-radius: 12px;">
                         💡
                     </div>
                     <div style="flex: 1;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <h3 id="guidanceTitle" style="margin:0; color: #111827; font-size: 1.2rem;">Academic Guidance</h3>
-                            <span id="statusBadge" style="padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Calculating...</span>
+                            <h3 id="guidanceTitle" style="margin:0; color: #111827; font-size: 1.2rem;">Academic
+                                Guidance</h3>
+                            <span id="statusBadge"
+                                style="padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; text-transform: uppercase;">Calculating...</span>
                         </div>
-                        <p id="guidanceText" style="margin: 10px 0; font-size: 15px; color: #4b5563; line-height: 1.5; font-style: normal;"></p>
+                        <p id="guidanceText"
+                            style="margin: 10px 0; font-size: 15px; color: #4b5563; line-height: 1.5; font-style: normal;">
+                        </p>
 
-                        <div style="width: 100%; background: #e5e7eb; height: 10px; border-radius: 10px; margin-top: 15px; overflow: hidden;">
-                            <div id="internalBar" style="width: 0%; height: 100%; border-radius: 10px; transition: width 1.5s ease, background-color 0.5s ease;"></div>
+                        <div
+                            style="width: 100%; background: #e5e7eb; height: 10px; border-radius: 10px; margin-top: 15px; overflow: hidden;">
+                            <div id="internalBar"
+                                style="width: 0%; height: 100%; border-radius: 10px; transition: width 1.5s ease, background-color 0.5s ease;">
+                            </div>
                         </div>
-                        <div style="display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: #9ca3af;">
+                        <div
+                            style="display: flex; justify-content: space-between; margin-top: 5px; font-size: 11px; color: #9ca3af;">
                             <span>0%</span>
                             <span>Target: 75%</span>
                             <span>100%</span>
@@ -123,6 +136,3 @@
 </body>
 
 </html>
-
-
-
