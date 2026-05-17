@@ -96,6 +96,12 @@ public  class AttendanceController {
         }
     }
 
+    @GetMapping("/attendance/send-weekly-alerts")
+    public ResponseEntity<String> triggerWeekAlerts(){
+        attendanceService.processN8nAlerts();
+        return ResponseEntity.ok("Alter process initiated! Check your n8n and Email.");
+    }
+
     @GetMapping("/attendance/all")
     public ResponseEntity<?> getAllAttendance() {
         List<Attendance> attendanceAll = attendanceService.getAllAttendance();
