@@ -1,4 +1,4 @@
-@import url("login.css");
+ @import url("login.css");
 
 body {
     margin: 0;
@@ -52,7 +52,7 @@ body {
 
 .main-content {
     flex: 1;
-    padding: 30px;
+    padding: 15px 30px;
     background: #f8f9fc;
 }
 
@@ -60,13 +60,15 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 10px; /* 30px se 10px kar diya */
+    padding-top: 5px;   /* Top padding bhi thodi kam ki */
 }
 
 .user-info {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content:center;
     gap: 6px;
 }
 
@@ -149,19 +151,60 @@ body {
 .action-card:last-child {
     background: white;
     color: #333;
-    /* border: 1px solid #ddd; */
+    border: 1px solid #ddd;
     border: 1px solid black;
 }
 
-.action-card:hover {
-    transform: translateY(-5px);
+/* Dark Mode Core Colors */
+body.dark {
+    background: #0f172a;
+    color: #f1f5f9;
 }
 
-/* STATUS COLORS */
-.present {
-    color: green;
+body.dark .main-content { background: #0f172a; }
+body.dark .welcome-banner, body.dark .stat-card {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
 }
 
-.absent {
-    color: red;
+body.dark .stat-card p, body.dark #userNameTop, body.dark .top-header h1 {
+    color: #e2e8f0;
+}
+
+body.dark .sidebar {
+    background: linear-gradient(180deg, #020617, #1e1b4b);
+}
+
+/* Toggle Logic */
+body.dark .toggle-circle { transform: translateX(20px); }
+body.dark .theme-toggle { background: #334155 !important; }
+
+#themeToggle {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start; /* Default position */
+}
+
+/* User Info Wrapper (Jo humne naya banaya tha) */
+.user-info-wrapper {
+    display: flex;
+    align-items: center; /* Ye toggle aur profile ko vertically center karega */
+    gap: 20px;
+    height: 100%; /* Header ki height ke barabar */
+}
+/* Add this to your dashboard.css */
+
+/* This makes the empty part of the bar visible in dark mode */
+#guidanceCard .progress-container {
+    background: #334155 !important;
+}
+
+/* Ensure the bar has a height and transition */
+#internalBar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1.5s ease-in-out, background-color 0.5s ease;
+    min-height: 10px; /* Ensures it doesn't collapse */
 }

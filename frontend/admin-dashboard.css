@@ -205,4 +205,34 @@ th {
     display: flex;
     flex-direction: column;
 }
+/* Dark Mode Core Colors */
+body.dark {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+body.dark .admin-content { background: #0f172a; }
+
+body.dark .welcome-banner,
+body.dark .summary-card,
+body.dark .session-section,
+body.dark table {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark th { background: #4f46e5; }
+body.dark td { border-bottom: 1px solid #334155; color: #cbd5e1; }
+body.dark .summary-card h3 { color: #94a3b8; }
+body.dark h2, body.dark h1 { color: #f1f5f9; }
+
+/* Sidebar Dark Mode */
+body.dark .sidebar {
+    background: linear-gradient(180deg, #020617, #1e1b4b);
+}
+
+/* Toggle Animation */
+body.dark .toggle-circle { transform: translateX(20px); }
+body.dark .theme-toggle { background: #334155 !important; }
 

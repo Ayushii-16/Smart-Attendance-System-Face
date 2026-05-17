@@ -138,3 +138,49 @@ function endSession() {
             document.getElementById("sessionStatus").innerText = "No Active Session";
         });
 }
+
+// --- DARK MODE TOGGLE LOGIC ---
+const themeToggle = document.getElementById('themeToggle');
+const toggleIcon = themeToggle ? themeToggle.querySelector('i') : null;
+
+// Initial Icon Check on Page Load
+if (localStorage.getItem('theme') === 'dark') {
+    if (toggleIcon) toggleIcon.className = 'fas fa-sun';
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        // Toggle class on both HTML and Body for safety
+        document.documentElement.classList.toggle('dark');
+        document.body.classList.toggle('dark');
+
+        const isDark = document.documentElement.classList.contains('dark');
+
+        // Save preference
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+        // Change Icon
+        if (toggleIcon) {
+            toggleIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+    });
+}
+
+
+//
+//themeToggle.addEventListener('click', () => {
+//    // HTML aur Body dono par toggle lagao
+//    document.documentElement.classList.toggle('dark');
+//    document.body.classList.toggle('dark');
+//
+//    // Check karo ki dark mode on hua ya nahi
+//    const isDark = document.body.classList.contains('dark');
+//
+//    // Icon change logic
+//    if (toggleIcon) {
+//        toggleIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+//    }
+//
+//    // Save preference for all pages
+//    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+//});

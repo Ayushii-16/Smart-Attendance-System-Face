@@ -1,9 +1,8 @@
 window.addEventListener("load", () => {
 
    const enrollmentNumber = localStorage.getItem("userId");
-console.log("UserId from localStorage:", enrollmentNumber);
 
-    console.log("Enrollment:", enrollmentNumber);
+
 
     if (!enrollmentNumber) {
         window.location.href = "login.html";
@@ -64,14 +63,60 @@ console.log("UserId from localStorage:", enrollmentNumber);
             document.getElementById("totalAttendance").innerText =
                 data.length;
 
-            const totalWorkingDays = 30;
-
-            const percent =
-                ((data.length / totalWorkingDays) * 100).toFixed(1);
-
+           const totalScheduled = 50; // Backend ke match karne ke liye 50 rakha hai
+                   const attendedCount = data.length;
+                   const currentPercent = ((attendedCount / totalScheduled) * 100).toFixed(1);
             document.getElementById("attendancePercent").innerText =
-                percent + "%";
+                currentPercent + "%";
 
+
+             // UI Elements
+             const card = document.getElementById("guidanceCard");
+             const text = document.getElementById("guidanceText");
+             const bar = document.getElementById("internalBar");
+             const badge = document.getElementById("statusBadge");
+             const icon = document.getElementById("guidanceIcon");
+
+            if (card) {
+                            card.style.display = "block";
+                            // Animation trigger
+                            setTimeout(() => {
+                     const visualWidth = currentPercent > 0 ? currentPercent : 2;
+                     bar.style.width = Math.min(currentPercent, 100) + "%"; }, 200);
+
+
+             if (currentPercent < 75) {
+                 // CRITICAL ZONE
+                 const required = Math.ceil(0.75 * totalScheduled - attendedCount);
+                 badge.innerText = "Critical Zone";
+                 badge.style.background = "#fee2e2";
+                 badge.style.color = "#ef4444";
+                 icon.innerHTML = "⚠️";
+                 card.style.borderLeftColor = "#ef4444";
+                 bar.style.backgroundColor = "#ef4444";
+                 text.innerHTML = `Your attendance is currently <b>${currentPercent}%</b>. You need to attend at least <b>${required} more classes</b> without any absences to reach the 75% requirement.`;
+             }
+             else if (currentPercent >= 90) {
+                 // ELITE ZONE
+                 badge.innerText = "Elite Performer";
+                 badge.style.background = "#dcfce7";
+                 badge.style.color = "#16a34a";
+                 icon.innerHTML = "🌟";
+                 card.style.borderLeftColor = "#22c55e";
+             bar.style.backgroundColor = "#22c55e";
+                 text.innerHTML = `Excellent work! Your <b>${currentPercent}%</b> attendance shows great discipline. Keep this up to qualify for academic honors and top-tier placement eligibility.`;
+             }
+             else {
+                 // SAFE ZONE
+                 badge.innerText = "Safe Zone";
+                 badge.style.background = "#e0e7ff";
+                 badge.style.color = "#4338ca";
+                 icon.innerHTML = "✅";
+                 card.style.borderLeftColor = "#6C63FF";
+             bar.style.backgroundColor = "#6C63FF";
+                 text.innerHTML = `You are on the right track with <b>${currentPercent}%</b>. Stay consistent to maintain your eligibility for upcoming semester exams.`;
+             }
+              }
         })
         .catch(err => {
             console.error("Attendance Fetch Error:", err);
@@ -84,3 +129,21 @@ function logout() {
     alert("Logged Out");
     window.location.href = "login.html";
 }
+themeToggle.addEventListener('click', () => {
+    // HTML aur Body dono par toggle lagao
+    document.documentElement.classList.toggle('dark');
+    document.body.classList.toggle('dark');
+
+    // Check karo ki dark mode on hua ya nahi
+    const isDark = document.body.classList.contains('dark');
+
+    // Icon change logic
+    if (toggleIcon) {
+        toggleIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    // Save preference for all pages
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+
