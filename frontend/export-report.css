@@ -6,26 +6,58 @@
 }
 
 body {
-    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+.admin-layout {
     display: flex;
-    justify-content: center;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #111827, #312e81);
+    color: white;
+    padding: 25px;
+}
+
+.sidebar h2 {
+    font-size: 24px;
+    margin-bottom: 35px;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.sidebar li {
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
     align-items: center;
-    background: linear-gradient(135deg, #5B3DF5, #7B61FF);
-    padding: 20px;
+    transition: 0.3s;
+}
+
+.sidebar li.active,
+.sidebar li:hover {
+    background: #6C63FF;
 }
 
 .export-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
+    flex:1;
+    width:100%;
+    
 }
 
 .export-card {
-    width: 1000px;
+    width: 100%;
     background: white;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.06);
+
 }
 
 .icon-box {

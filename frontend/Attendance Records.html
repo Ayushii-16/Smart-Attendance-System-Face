@@ -7,8 +7,7 @@
     <title>Attendance Records</title>
 
     <link rel="stylesheet" href="Attendance Records.css">
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
 
@@ -19,8 +18,10 @@
             <h2>Admin Panel 🧑‍💼</h2>
             <ul>
                 <li onclick="location.href='admin-dashboard.html'"> Dashboard 📊</li>
+                <li onclick="location.href='student-profile.html'"> My Profile 👤</li>
+                <li onclick="location.href='students-details.html'"> Students Details 🧑‍🎓</li>
                 <li class="active"> Attendance Records 📝</li>
-                <li> Export Reports 📄</li>
+                <li onclick="location.href='export-report.html'"> Export Reports 📄</li>
                 <li onclick="logout()"> Logout 🔓</li>
             </ul>
         </aside>
@@ -33,8 +34,9 @@
                     <h1>Attendance Records 📝</h1>
                     <p>Track all student attendance records</p>
                 </div>
+
                 <div class="admin-user">
-                    <i class="fas fa-user-circle"></i>
+                    <i class="fas fa-user-circle admin-icon"></i>
                     <span id="teacherName"> Teacher </span>
                 </div>
             </div>
@@ -61,15 +63,8 @@
 
             <!-- FILTER BAR -->
             <section class="filter-bar">
-                <input
-                    type="text"
-                    id="searchStudent"
-                    placeholder="Search Student..."
-                >
-                <input
-                    type="date"
-                    id="filterDate"
-                >
+                <input type="text" id="searchStudent" placeholder="Search Student...">
+                <input type="date" id="filterDate">
                 <select id="statusFilter">
                     <option value="all">All Status</option>
                     <option value="Present">Present</option>
@@ -100,4 +95,5 @@
 
     <script src="Attendance Records.js"></script>
 </body>
+
 </html>
