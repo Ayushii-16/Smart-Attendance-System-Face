@@ -85,7 +85,7 @@ public class AttendanceService {
         return !todayAttendance.isEmpty();
     }
 
-    @Scheduled(cron = "0 17 11 * * WED")
+    @Scheduled(cron = "0 30 11 * * THU")
     public void processN8nAlerts() {
 
         String n8nWebhookUrl = "http://localhost:5678/webhook/dcab2f4d-331b-4a5e-82c5-17ec1ff474cb";
