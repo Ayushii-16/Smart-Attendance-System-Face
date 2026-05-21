@@ -48,5 +48,6 @@ public class StudentService {
 
     public boolean existsByEnrollmentNumber(String enrollmentNumber) {
         return repo.existsByEnrollmentNumber(enrollmentNumber);
+
     }
 }

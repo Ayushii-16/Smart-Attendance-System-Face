@@ -12,7 +12,7 @@ body{
 /* LAYOUT */
 .admin-layout{
     display:flex;
-    width:100%;
+    /* width:100%; */
     min-height:100vh;
 }
 
@@ -31,25 +31,20 @@ body{
 
 .sidebar ul{
     list-style:none;
+    margin-top: 25px;
 }
 
-.sidebar ul li{
-    display:flex;
+.sidebar li {
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
     align-items:center;
-    gap:12px;
-    padding:14px;
-    margin-bottom:12px;
-    border-radius:10px;
-    cursor:pointer;
     transition:0.3s;
 }
 
-.sidebar ul li i{
-    width:20px;
-}
-
-.sidebar ul li:hover,
-.sidebar ul .active{
+.sidebar li:hover,
+.sidebar li.active{
     background:#6C63FF;
 }
 
