@@ -89,6 +89,7 @@ body {
     background: white;
     padding: 20px;
     border-radius: 15px;
+    border: 1px solid black;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
 }
 
@@ -109,7 +110,7 @@ body {
 .filter-bar button {
     padding: 12px;
     border-radius: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid black;
 }
 
 .filter-bar button {
@@ -152,6 +153,7 @@ th {
     background: white;
     padding: 20px 25px;
     border-radius: 15px;
+    border: 1px solid black;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
     margin-bottom: 25px;
 }
@@ -171,7 +173,7 @@ th {
 .session-controls select {
     padding: 12px;
     border-radius: 10px;
-    border: 1px solid #ddd;
+    border: 1px solid black;
     flex: 1;
 }
 

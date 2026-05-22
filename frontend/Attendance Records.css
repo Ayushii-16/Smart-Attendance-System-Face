@@ -83,6 +83,7 @@ body {
     background: white;
     padding: 25px;
     border-radius: 18px;
+    border: 1px solid black;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
 }
 
@@ -110,6 +111,7 @@ body {
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 10px;
+    border: 1px solid black;
     outline: none;
     background: white;
 }
@@ -137,6 +139,7 @@ body {
     background: white;
     padding: 20px;
     border-radius: 18px;
+    border: 1px solid black;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
     overflow-x: auto;
 }

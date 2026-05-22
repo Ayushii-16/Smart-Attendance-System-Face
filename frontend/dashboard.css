@@ -61,9 +61,7 @@
      justify-content: space-between;
      align-items: center;
      margin-bottom: 10px;
-     /* 30px se 10px kar diya */
      padding-top: 5px;
-     /* Top padding bhi thodi kam ki */
  }
 
  .user-info {
