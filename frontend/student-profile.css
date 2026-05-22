@@ -1,0 +1,51 @@
+ @import url("login.css");
+
+ body {
+     margin: 0;
+     padding: 0;
+     width: 100%;
+     min-height: 100vh;
+
+ }
+
+ .dashboard-container {
+     display: flex;
+     width: 100%;
+     min-height: 100vh;
+ }
+
+ .sidebar {
+     width: 260px;
+     background: linear-gradient(180deg, #111827, #312e81);
+     color: white;
+     padding: 25px;
+ }
+
+ .sidebar h2 {
+     font-size: 22px;
+     margin-bottom: 30px;
+ }
+
+ .sidebar ul {
+     list-style: none;
+ }
+
+ .sidebar ul li {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     padding: 14px;
+     margin-bottom: 12px;
+     border-radius: 10px;
+     cursor: pointer;
+     transition: 0.3s;
+ }
+
+ .sidebar ul li i {
+     width: 20px;
+ }
+
+ .sidebar ul li:hover,
+ .sidebar ul .active {
+     background: #6C63FF;
+ }

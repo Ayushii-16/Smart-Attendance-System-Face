@@ -50,7 +50,7 @@ scanBtn.addEventListener("click", async () => {
             faceVerified = true;
             confirmBtn.disabled = false;
             document.getElementById("faceStatus").innerText = "Face Verified ✅";
-            alert("Face Matched! Now click Mark Attendance.");
+            alert("Face Matched! Now click confirm Attendance.");
         } else {
             alert("Face Match Failed!");
         }

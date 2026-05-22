@@ -15,25 +15,25 @@
     <div class="admin-layout">
 
         <aside class="sidebar">
-            <h2>Admin Panel</h2>
+            <h2>Admin Panel 🧑‍💼</h2>
 
             <ul>
-                <li class="active"><i class="fas fa-chart-line"></i> Dashboard</li>
-                <li><i class="fas fa-users"></i> Students</li>
-                <li onclick="location.href='Attendance Records.html'"><i class="fas fa-calendar-check"></i> Attendance
-                    Records</li>
-                <li onclick="location.href='export-report.html'"><i class="fas fa-file-export"></i> Export Reports</li>
-                <li onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</li>
+                <li class="active"> Dashboard 📊</li>
+                <li onclick="location.href='teacher-profile.html'"> My Profile 👤</li>
+                <li onclick="location.href='students-details.html'"> Students Details 🧑‍🎓</li>
+                <li onclick="location.href='Attendance Records.html'"> Attendance Records 📝</li>
+                <li onclick="location.href='export-report.html'"> Export Reports 📄</li>
+                <li onclick="logout()"> Logout 🔓</li>
             </ul>
         </aside>
 
         <main class="admin-content">
 
             <div class="top-header">
-                <h1>Teacher Dashboard</h1>
-                <div class="admin-user-wrapper" style="display: flex; align-items: center; gap: 20px;">
-                    <button id="themeToggle" class="theme-toggle" style="background: #e2e8f0; border: none; border-radius: 30px; width: 50px; height: 26px; cursor: pointer; display: flex; align-items: center; padding: 4px;">
-                        <div class="toggle-circle" style="background: white; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s;">
+                <h1>Teacher Dashboard 👩‍🏫</h1>
+                <div class="admin-user-wrapper">
+                    <button id="themeToggle" class="theme-toggle">
+                        <div class="toggle-circle">
                             <i class="fas fa-moon" style="font-size: 0.7rem; color: #f59e0b;"></i>
                         </div>
                     </button>
@@ -53,22 +53,22 @@
             <section class="summary-grid">
                 <div class="summary-card">
                     <h3>Total Students</h3>
-                    <p id="totalStudents">120</p>
+                    <p id="totalStudents">0</p>
                 </div>
 
                 <div class="summary-card">
                     <h3>Present Today</h3>
-                    <p id="presentToday">95</p>
+                    <p id="presentToday">0</p>
                 </div>
 
                 <div class="summary-card">
                     <h3>Absent Today</h3>
-                    <p id="absentToday">25</p>
+                    <p id="absentToday">0</p>
                 </div>
 
                 <div class="summary-card">
                     <h3>Attendance Rate</h3>
-                    <p id="attendanceRate">79%</p>
+                    <p id="attendanceRate">0%</p>
                 </div>
             </section>
 
@@ -81,6 +81,8 @@
                         <option value="3">Chemistry</option>
                         <option value="4">Geography</option>
                         <option value="5">English</option>
+                        <option value="6">Add Other Subject</option>
+
                     </select>
 
                     <button onclick="startSession()" class="start-btn">

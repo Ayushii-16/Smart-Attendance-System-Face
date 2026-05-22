@@ -12,78 +12,94 @@
 </head>
 
 <body>
-<div class="export-container">
-    <div class="export-card">
-        <div class="icon-box">
-            <i class="fas fa-file-export"></i>
-        </div>
-        <h1>Export Attendance Reports</h1>
-        <p>
-            Download attendance records by date
-        </p>
+    <div class="admin-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2>Admin Panel 🧑‍💼</h2>
+            <ul>
+                <li onclick="location.href='admin-dashboard.html'"> Dashboard 📊</li>
+                <li onclick="location.href='student-profile.html'"> My Profile 👤</li>
+                <li onclick="location.href='students-details.html'"> Students Details 🧑‍🎓</li>
+                <li onclick="location.href='Attendance Records.html'"> Attendance Records 📝</li>
+                <li class="active"> Export Reports 📄</li>
+                <li onclick="logout()"> Logout 🔓</li>
+            </ul>
+        </aside>
 
-        <!-- DATE FILTER -->
-        <div class="date-filter">
-            <label>Select Date</label>
-            <input type="date" id="reportDate">
-        </div>
 
-        <!-- SUMMARY -->
-        <div class="report-summary">
-            <div class="summary-box">
-                <h3>Total</h3>
-                <p id="totalRecords">0</p>
+        <div class="export-container">
+            <div class="export-card">
+                <div class="icon-box">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <h1>Export Attendance Reports</h1>
+                <p>
+                    Download attendance records by date
+                </p>
+
+                <!-- DATE FILTER -->
+                <div class="date-filter">
+                    <label>Select Date</label>
+                    <input type="date" id="reportDate">
+                </div>
+
+                <!-- SUMMARY -->
+                <div class="report-summary">
+                    <div class="summary-box">
+                        <h3>Total</h3>
+                        <p id="totalRecords">0</p>
+                    </div>
+                    <div class="summary-box">
+                        <h3>Present</h3>
+                        <p id="presentCount">0</p>
+                    </div>
+                    <div class="summary-box">
+                        <h3>Absent</h3>
+                        <p id="absentCount">0</p>
+                    </div>
+                </div>
+
+                <!-- PREVIEW TABLE -->
+                <div class="preview-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll No</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previewBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BUTTONS -->
+                <button onclick="filterByDate()" class="filter-btn">
+                    <i class="fas fa-filter"></i>
+                    View Records
+                </button>
+
+                <button onclick="exportCSV()" class="export-btn">
+                    <i class="fas fa-download"></i>
+                    Export CSV Report
+                </button>
+
+                <button onclick="exportPDF()" class="export-btn">
+                    <i class="fas fa-file-pdf"></i>
+                    Export PDF Report
+                </button>
+
+                <button onclick="goBack()" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back
+                </button>
             </div>
-            <div class="summary-box">
-                <h3>Present</h3>
-                <p id="presentCount">0</p>
-            </div>
-            <div class="summary-box">
-                <h3>Absent</h3>
-                <p id="absentCount">0</p>
-            </div>
         </div>
-
-        <!-- PREVIEW TABLE -->
-        <div class="preview-table">
-            <table>
-                <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Roll No</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Status</th>
-                </tr>
-                </thead>
-                <tbody id="previewBody">
-                </tbody>
-            </table>
-        </div>
-
-        <!-- BUTTONS -->
-        <button onclick="filterByDate()" class="filter-btn">
-            <i class="fas fa-filter"></i>
-            View Records
-        </button>
-
-        <button onclick="exportCSV()" class="export-btn">
-            <i class="fas fa-download"></i>
-            Export CSV Report
-        </button>
-
-        <button onclick="exportPDF()" class="export-btn">
-            <i class="fas fa-file-pdf"></i>
-            Export PDF Report
-        </button>
-
-        <button onclick="goBack()" class="back-btn">
-            <i class="fas fa-arrow-left"></i>
-            Back
-        </button>
     </div>
-</div>
-<script src="export-report.js"></script>
+    <script src="export-report.js"></script>
 </body>
 
 </html>
