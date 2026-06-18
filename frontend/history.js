@@ -35,3 +35,4 @@ if (historyTableBody) {
             console.error("History Error:", err);
         });
 }
+
