@@ -89,5 +89,3 @@ Smart-Attendance-System-Face/
 Ayushi Maravi  
 ayushimaravi375@gmail.com  
 [GitHub](https://github.com/Ayushii-16)
-
-## Project Structure
