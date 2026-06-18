@@ -22,21 +22,20 @@ public class ReportsService {
     @Autowired
     private CourseRepo courseRepo;
 
-
     public List<Attendance> findStudent(String enrollmentNumber) {
-        return  attendanceRepo.findByStudent_EnrollmentNumber(enrollmentNumber);
+        return attendanceRepo.findByStudent_EnrollmentNumber(enrollmentNumber);
 
     }
 
     public List<Attendance> getAllStudentReport(String teacherId) {
-        List<Course> courses = courseRepo.findByTeacher_TeacherId(teacherId);
-        List<Attendance> allAttendance = new ArrayList<>();
 
+        List<Course> courses = courseRepo.findAll();
+        List<Attendance> allAttendance = new ArrayList<>();
         for (Course course : courses) {
-            List<Attendance> attendanceList = attendanceRepo.findByCourse_CourseId(course.getCourseId());
+            List<Attendance> attendanceList = attendanceRepo.findByCourse_CourseId( course.getCourseId());
+            System.out.println("Attendance Found = " + attendanceList.size());
             allAttendance.addAll(attendanceList);
         }
-
         return allAttendance;
     }
 

@@ -1,45 +1,95 @@
 @import url("login.css");
 
-.history-container{
-    width:900px;
-    margin:40px auto;
-    background:white;
-    padding:30px;
-    border-radius:20px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+
 }
 
-.history-container h1{
-    margin-bottom:10px;
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
 }
 
-.history-container p{
-    color:gray;
-    margin-bottom:20px;
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #111827, #312e81);
+    color: white;
+    padding: 25px;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
+.sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
 }
 
-th, td{
-    padding:15px;
-    text-align:center;
-    border-bottom:1px solid #eee;
+.sidebar ul {
+    list-style: none;
 }
 
-th{
-    background:#6C63FF;
-    color:white;
+.sidebar ul li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.present{
-    color:green;
-    font-weight:bold;
+.sidebar ul li i {
+    width: 20px;
 }
 
-.no-record{
-    color:gray;
-    font-style:italic;
+.sidebar ul li:hover,
+.sidebar ul .active {
+    background: #6C63FF;
+}
+
+.history-container {
+    flex: 1;
+    width: 100%;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.history-container h1 {
+    margin-bottom: 10px;
+}
+
+.history-container p {
+    color: gray;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #6C63FF;
+    color: white;
+}
+
+.present {
+    color: green;
+    font-weight: bold;
+}
+
+.no-record {
+    color: gray;
+    font-style: italic;
 }

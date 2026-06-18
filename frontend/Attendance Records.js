@@ -1,5 +1,3 @@
-
-
 /* CURRENT ADMIN */
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 if (currentUser && document.getElementById("teacherName")) {
@@ -66,103 +64,103 @@ function fetchLiveAttendance() {
         fetch("http://localhost:8080/students").then(res => res.json()),
         fetch("http://localhost:8080/attendance/all").then(res => res.json())
     ])
-    .then(([allStudentsList, backendAttendance]) => {
-        const presentMap = {};
-        const todayStr = getFormattedDate(new Date()); // Exact Today's Date
-        let totalUniquePresents = 0;
+        .then(([allStudentsList, backendAttendance]) => {
+            const presentMap = {};
+            const todayStr = getFormattedDate(new Date()); // Exact Today's Date
+            let totalUniquePresents = 0;
 
-        // 1. Process Database Attendance (Today's presents only)
-        backendAttendance.forEach(item => {
-            if (item.student && item.student.enrollmentNumber) {
-                // Lowercase karke save kar rahe hain taaki case-sensitivity ki problem na aaye
-                const roll = item.student.enrollmentNumber.trim().toLowerCase();
+            // 1. Process Database Attendance (Today's presents only)
+            backendAttendance.forEach(item => {
+                if (item.student && item.student.enrollmentNumber) {
+                    // Lowercase karke save kar rahe hain taaki case-sensitivity ki problem na aaye
+                    const roll = item.student.enrollmentNumber.trim().toLowerCase();
 
-                let dateStr = "N/A";
-                let timeStr = "--:--";
+                    let dateStr = "N/A";
+                    let timeStr = "--:--";
 
-                if (Array.isArray(item.timeStamp)) {
-                    const [year, month, day, hour = 0, minute = 0] = item.timeStamp;
-                    const dateObj = new Date(year, month - 1, day, hour, minute);
-                    dateStr = getFormattedDate(dateObj);
-                    timeStr = dateObj.toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', hour12: true });
-                } else if (item.timeStamp) {
-                    const dateObj = new Date(item.timeStamp);
-                    dateStr = getFormattedDate(dateObj);
-                    timeStr = dateObj.toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', hour12: true });
-                }
+                    if (Array.isArray(item.timeStamp)) {
+                        const [year, month, day, hour = 0, minute = 0] = item.timeStamp;
+                        const dateObj = new Date(year, month - 1, day, hour, minute);
+                        dateStr = getFormattedDate(dateObj);
+                        timeStr = dateObj.toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', hour12: true });
+                    } else if (item.timeStamp) {
+                        const dateObj = new Date(item.timeStamp);
+                        dateStr = getFormattedDate(dateObj);
+                        timeStr = dateObj.toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', hour12: true });
+                    }
 
-                // Agar aaj ka record hai, toh use map me daalo (Duplicates automatically overwrite hoke 1 ban jayenge)
-                if (dateStr === todayStr) {
-                    presentMap[roll] = { date: dateStr, time: timeStr, name: item.student.name };
-                }
-            }
-        });
-
-        const finalAttendanceList = [];
-        const processedRolls = new Set(); // Duplicates se bachne ke liye
-
-        // 2. Main Student List ko Check Karo
-        if (Array.isArray(allStudentsList)) {
-            allStudentsList.forEach(student => {
-                const originalRoll = student.enrollmentNumber ? student.enrollmentNumber.trim() : "N/A";
-                const checkRoll = originalRoll.toLowerCase(); // Lowercase me check
-
-                if (checkRoll && !processedRolls.has(checkRoll)) {
-                    processedRolls.add(checkRoll);
-
-                    if (presentMap[checkRoll]) {
-                        totalUniquePresents++;
-                        finalAttendanceList.push({
-                            name: student.name || presentMap[checkRoll].name || "Unknown",
-                            roll: originalRoll,
-                            date: presentMap[checkRoll].date,
-                            time: presentMap[checkRoll].time,
-                            status: "Present"
-                        });
-                    } else {
-                        finalAttendanceList.push({
-                            name: student.name || "Unknown",
-                            roll: originalRoll,
-                            date: todayStr,
-                            time: "--:--",
-                            status: "Absent"
-                        });
+                    // Agar aaj ka record hai, toh use map me daalo (Duplicates automatically overwrite hoke 1 ban jayenge)
+                    if (dateStr === todayStr) {
+                        presentMap[roll] = { date: dateStr, time: timeStr, name: item.student.name };
                     }
                 }
             });
-        }
 
-        // 3. SAFETY CHECK: Agar koi baccha 'Student List' me nahi hai par usne aaj attendance mark ki hai
-        Object.keys(presentMap).forEach(rollKey => {
-            if (!processedRolls.has(rollKey)) {
-                totalUniquePresents++;
-                finalAttendanceList.push({
-                    name: presentMap[rollKey].name || "Unknown Student",
-                    roll: rollKey.toUpperCase(), // Display ke liye Capital kar do
-                    date: presentMap[rollKey].date,
-                    time: presentMap[rollKey].time,
-                    status: "Present"
+            const finalAttendanceList = [];
+            const processedRolls = new Set(); // Duplicates se bachne ke liye
+
+            // 2. Main Student List ko Check Karo
+            if (Array.isArray(allStudentsList)) {
+                allStudentsList.forEach(student => {
+                    const originalRoll = student.enrollmentNumber ? student.enrollmentNumber.trim() : "N/A";
+                    const checkRoll = originalRoll.toLowerCase(); // Lowercase me check
+
+                    if (checkRoll && !processedRolls.has(checkRoll)) {
+                        processedRolls.add(checkRoll);
+
+                        if (presentMap[checkRoll]) {
+                            totalUniquePresents++;
+                            finalAttendanceList.push({
+                                name: student.name || presentMap[checkRoll].name || "Unknown",
+                                roll: originalRoll,
+                                date: presentMap[checkRoll].date,
+                                time: presentMap[checkRoll].time,
+                                status: "Present"
+                            });
+                        } else {
+                            finalAttendanceList.push({
+                                name: student.name || "Unknown",
+                                roll: originalRoll,
+                                date: todayStr,
+                                time: "--:--",
+                                status: "Absent"
+                            });
+                        }
+                    }
                 });
             }
+
+            // 3. SAFETY CHECK: Agar koi baccha 'Student List' me nahi hai par usne aaj attendance mark ki hai
+            Object.keys(presentMap).forEach(rollKey => {
+                if (!processedRolls.has(rollKey)) {
+                    totalUniquePresents++;
+                    finalAttendanceList.push({
+                        name: presentMap[rollKey].name || "Unknown Student",
+                        roll: rollKey.toUpperCase(), // Display ke liye Capital kar do
+                        date: presentMap[rollKey].date,
+                        time: presentMap[rollKey].time,
+                        status: "Present"
+                    });
+                }
+            });
+
+            // Present wale upar aur Absent wale neeche
+            attendanceData = finalAttendanceList.sort((a, b) => {
+                if (a.status === b.status) return 0;
+                return a.status === "Present" ? -1 : 1;
+            });
+
+            renderTable(attendanceData);
+
+            // Total Students me sab aayenge (DB wale + orphaned attendance records)
+            updateSummary(attendanceData.length, totalUniquePresents);
+        })
+        .catch(err => {
+            console.error("Master Fetch Error:", err);
+            if (adminTableBody) {
+                adminTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red; font-weight:bold;">Server Connection Error!</td></tr>`;
+            }
         });
-
-        // Present wale upar aur Absent wale neeche
-        attendanceData = finalAttendanceList.sort((a, b) => {
-            if (a.status === b.status) return 0;
-            return a.status === "Present" ? -1 : 1;
-        });
-
-        renderTable(attendanceData);
-
-        // Total Students me sab aayenge (DB wale + orphaned attendance records)
-        updateSummary(attendanceData.length, totalUniquePresents);
-    })
-    .catch(err => {
-        console.error("Master Fetch Error:", err);
-        if (adminTableBody) {
-            adminTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red; font-weight:bold;">Server Connection Error!</td></tr>`;
-        }
-    });
 }
 
 // Fire request
@@ -199,3 +197,4 @@ function logout() {
     alert("Logged Out Successfully");
     window.location.href = "login.html";
 }
+

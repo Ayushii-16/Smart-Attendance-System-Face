@@ -165,22 +165,3 @@ if (themeToggle) {
         }
     });
 }
-
-
-//
-//themeToggle.addEventListener('click', () => {
-//    // HTML aur Body dono par toggle lagao
-//    document.documentElement.classList.toggle('dark');
-//    document.body.classList.toggle('dark');
-//
-//    // Check karo ki dark mode on hua ya nahi
-//    const isDark = document.body.classList.contains('dark');
-//
-//    // Icon change logic
-//    if (toggleIcon) {
-//        toggleIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-//    }
-//
-//    // Save preference for all pages
-//    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-//});
