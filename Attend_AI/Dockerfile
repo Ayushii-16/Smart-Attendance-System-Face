@@ -15,7 +15,9 @@ COPY --from=builder /app/target/*.jar app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT ["sh", "-c", "java -XX:+UseSerialGC -Xmx300m -Dserver.port=8080 -jar app.jar"]
+
+ENTRYPOINT ["sh", "-c", "java -XX:+UseSerialGC -Xmx300m -Djava.net.preferIPv6Addresses=true -Dserver.port=8080 -jar app.jar"]
+
 
 
 
