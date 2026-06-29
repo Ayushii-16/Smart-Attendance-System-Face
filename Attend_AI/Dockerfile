@@ -1,19 +1,15 @@
 
-FROM eclipse-temurin:21-jdk AS build
+FROM eclipse-temurin:17-jdk-alpine AS builder
 WORKDIR /app
-COPY . .
-RUN chmod +x mvnw
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+RUN ./mvnw dependency:go-offline
+COPY src ./src
 RUN ./mvnw clean package -DskipTests
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
+COPY --from=builder /app/target/*.jar app.jar
+EXPOSE 9090
+ENTRYPOINT ["java", "-XX:+UseSerialGC", "-Xmx300m", "-jar", "app.jar"]
 
-COPY --from=build /app/target/*.jar ./
-
-RUN rm -f *-plain.jar
-
-
-EXPOSE 8080
-
-
-CMD ["sh", "-c", "java -jar *.jar"]
