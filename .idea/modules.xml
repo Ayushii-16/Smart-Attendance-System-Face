@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/Attend_AI/Attend_AI.iml" filepath="$PROJECT_DIR$/Attend_AI/Attend_AI.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/Smart-Attendance-System-Face.iml" filepath="$PROJECT_DIR$/.idea/Smart-Attendance-System-Face.iml" />
     </modules>
   </component>

@@ -89,7 +89,7 @@ public class AuthController {
             }
 
             // Python AI Server ko verification ke liye call karein
-            String pythonUrl = "http://localhost:5000/verify";
+            String pythonUrl = "http://face-service:5000/verify";
             Map<String, String> pyPayload = Map.of(
                     "imagePath", capturedPhoto,
                     "savedEncoding", savedEncoding

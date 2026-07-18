@@ -35,7 +35,7 @@ public  class AttendanceController {
 
         // 1. Face Recognition Verification via Python Flask Server
         try {
-            String flaskUrl = "http://localhost:5000/recognize";
+            String flaskUrl = "http://face-service:5000/recognize";
             Map<String, String> payload = new HashMap<>();
             payload.put("enrollmentNumber", dto.getEnrollmentNumber());
 
